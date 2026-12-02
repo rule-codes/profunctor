@@ -7,37 +7,30 @@ let package = Package(
     name: "profunctor",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Profunctor Macro", targets: ["Profunctor Macro"])
+        .library(name: "Profunctor", targets: ["Profunctor"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .target(
-            name: "Profunctor Macro Core",
+        .macro(
+            name: "Profunctor Macro",
             dependencies: [
                 .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Profunctor Macro Plugin",
-            dependencies: [
-                .target(name: "Profunctor Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
         .target(
-            name: "Profunctor Macro",
-            dependencies: [.target(name: "Profunctor Macro Plugin")]
+            name: "Profunctor",
+            dependencies: [.target(name: "Profunctor Macro")]
         ),
         .testTarget(
-            name: "Profunctor Macro Tests",
-            dependencies: [.target(name: "Profunctor Macro")]
+            name: "Profunctor Tests",
+            dependencies: [.target(name: "Profunctor")]
         ),
     ],
     swiftLanguageModes: [.v6]

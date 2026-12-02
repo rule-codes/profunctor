@@ -1,4 +1,3 @@
-import Profunctor_Macro_Core
 public import SwiftSyntax
 public import SwiftSyntaxMacros
 

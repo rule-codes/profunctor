@@ -1,4 +1,4 @@
-import Profunctor_Macro
+import Profunctor
 import Testing
 @Profunctor private struct Arrow<A, B> { let run: (A) -> B }
 @Test func `dimap identity and composition`() {

@@ -1,4 +1,4 @@
-import Profunctor_Macro
+import Profunctor
 import Testing
 
 @Profunctor
