@@ -1,6 +1,6 @@
 # profunctor
 
-Use this package when a generic struct consumes its first type parameter and produces its second (a function wrapper, a parser, a handler) and you want to adapt both ends at once: attach `@Profunctor` and the struct gains a derived `dimap`. When the struct has one parameter that only flows out, use swift-functor; one that only flows in, swift-contravariant; two that both flow out, swift-bifunctor.
+Use this package when a generic struct consumes its first type parameter and produces its second (a function wrapper, a parser, a handler) and you want to adapt both ends at once: attach `@Profunctor` and the struct gains a derived `dimap`. When the struct has one parameter that only flows out, use functor; one that only flows in, contravariant; two that both flow out, bifunctor.
 
 ## Laws
 
