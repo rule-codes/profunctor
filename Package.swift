@@ -32,6 +32,16 @@ let package = Package(
             name: "Profunctor Tests",
             dependencies: [.target(name: "Profunctor")]
         ),
+        .testTarget(
+            name: "Profunctor Macro Tests",
+            dependencies: [
+                .target(name: "Profunctor Macro"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
