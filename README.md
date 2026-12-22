@@ -4,6 +4,13 @@ Use this package when a generic struct consumes its first type parameter and pro
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/profunctor", branch: "main")`
+- `.product(name: "Profunctor", package: "profunctor")`
+
 ## Products
 
 - `Profunctor` (library)
