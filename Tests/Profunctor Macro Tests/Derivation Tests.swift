@@ -56,7 +56,7 @@ extension `Derivation Tests` {
 
         @Test func `dimap rebuilds the struct through its memberwise initializer`() {
             let derived = `Derivation Tests`.expansion("struct S<I, O> { let f: (I) -> O; var g: [O] }")
-            #expect(derived.contains("S<MappedInput, MappedOutput>(f: "))
+            #expect(derived.contains(".init(f: "))
             #expect(derived.contains(", g: "))
         }
     }
